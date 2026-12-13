@@ -1,0 +1,385 @@
+# API call for user create
+###
+POST http://127.0.0.1:8000/register
+Content-Type: application/json
+
+{
+    "username": "akshay",
+    "email": "akshay@gmail.com",
+    "password": "Akshay@123"
+}
+
+# API call for token generation
+###
+POST http://127.0.0.1:8000/token
+Content-Type: application/json
+
+{
+    "username": "akshay",
+    "password": "Akshay@123"
+}
+
+###
+@token=490a6182d632b140f6e7b5c55ed97587e1bd1b78
+
+
+# API call for admin token generation
+###
+POST http://127.0.0.1:8000/token
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin"
+}
+
+@admintoken=5ae785170537cb1fa1d3f55eb7441e2954008229
+
+
+### Vehicle Creation
+###
+POST http://127.0.0.1:8000/vehicle
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "brand": "Hyundai",
+    "model": "Creta",
+    "year": 2025,
+    "color": "Black",
+    "price": 1800000,
+    "fuel_type": "Diesel",
+    "transmission": "Automatic",
+    "status": "Available"
+}
+
+### List Vehicles - Admin
+###
+GET http://127.0.0.1:8000/vehicle
+Authorization: Token {{admintoken}}
+
+
+### List Vehicles - Customer
+###
+GET http://127.0.0.1:8000/vehicle
+Authorization: Token {{token}}
+
+### Vehicle Details - Admin
+###
+GET http://127.0.0.1:8000/vehicle/1
+Authorization: Token {{admintoken}}
+
+
+### Vehicle Details - Customer
+###
+GET http://127.0.0.1:8000/vehicle/1
+Authorization: Token {{token}}
+
+
+### Vehicle Update - Admin
+###
+PATCH http://127.0.0.1:8000/vehicle/update/1
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "price": 800000
+}
+
+
+### Vehicle Delete - Admin
+###
+DELETE http://127.0.0.1:8000/vehicle/delete/1
+Authorization: Token {{admintoken}}
+
+
+### Search by Brand
+###
+GET http://127.0.0.1:8000/vehicle?search=Toyota
+Authorization: Token {{token}}
+
+
+### Search by Model
+
+GET http://127.0.0.1:8000/vehicle?search=Swift
+Authorization: Token {{token}}
+
+
+### Search by Fuel Type
+
+GET http://127.0.0.1:8000/vehicle?search=Petrol
+Authorization: Token {{token}}
+
+
+### Search by Color
+
+GET http://127.0.0.1:8000/vehicle?search=White
+Authorization: Token {{token}}
+
+
+### Search by Availability
+
+GET http://127.0.0.1:8000/vehicle?search=Available
+Authorization: Token {{token}}
+
+
+### Search by Multiple Details
+###
+GET http://127.0.0.1:8000/vehicle?search=Toyota Diesel
+Authorization: Token {{token}}
+
+
+### Add General Service
+###
+POST http://127.0.0.1:8000/service
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "name": "General Service",
+    "description": "Complete vehicle inspection and general maintenance.",
+    "price": 3500
+}
+
+
+### Add Engine Oil Change
+###
+POST http://127.0.0.1:8000/service
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "name": "Engine Oil Change",
+    "description": "Engine oil and oil filter replacement.",
+    "price": 1800
+}
+
+
+### Add Wheel Alignment
+###
+POST http://127.0.0.1:8000/service
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "name": "Wheel Alignment",
+    "description": "Wheel alignment and steering adjustment.",
+    "price": 800
+}
+
+
+### Add AC Service
+###
+POST http://127.0.0.1:8000/service
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "name": "AC Service",
+    "description": "Air conditioning inspection and maintenance.",
+    "price": 2500
+}
+
+
+### Add Brake Service
+###
+POST http://127.0.0.1:8000/service
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "name": "Brake Service",
+    "description": "Brake pad and braking system inspection.",
+    "price": 1500
+}
+
+
+### Add Car Washing
+###
+POST http://127.0.0.1:8000/service
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "name": "Car Washing",
+    "description": "Interior and exterior vehicle cleaning.",
+    "price": 500
+}
+
+### Service Listing - Admin
+###
+GET http://127.0.0.1:8000/service/list
+Authorization: Token {{admintoken}}
+
+
+### Service Listing - Customer
+###
+GET http://127.0.0.1:8000/service/list
+Authorization: Token {{token}}
+
+
+### Service Details - Admin
+###
+GET http://127.0.0.1:8000/service/1
+Authorization: Token {{admintoken}}
+
+
+### Service Details - Customer
+###
+GET http://127.0.0.1:8000/service/1
+Authorization: Token {{token}}
+
+
+### Service Delete - Customer
+###
+DELETE http://127.0.0.1:8000/service/delete/6
+Authorization: Token {{token}}
+
+
+### Service Delete - Admin
+###
+DELETE http://127.0.0.1:8000/service/delete/6
+Authorization: Token {{admintoken}}
+
+
+### Verify Deleted Service
+###
+GET http://127.0.0.1:8000/service/1
+Authorization: Token {{token}}
+
+### Search by Service Name
+###
+GET http://127.0.0.1:8000/service/list?search=General
+Authorization: Token {{token}}
+
+
+### Search Engine Oil Change
+###
+GET http://127.0.0.1:8000/service/list?search=Oil
+Authorization: Token {{token}}
+
+
+### Search by Description
+###
+GET http://127.0.0.1:8000/service/list?search=inspection
+Authorization: Token {{token}}
+
+
+### Search by Price
+###
+GET http://127.0.0.1:8000/service/list?search=1800
+Authorization: Token {{token}}
+
+
+### Search by Multiple Details
+###
+GET http://127.0.0.1:8000/service/list?search=Engine%20Oil
+Authorization: Token {{token}}
+
+
+### Service Search - Admin
+###
+GET http://127.0.0.1:8000/service/list?search=Brake
+Authorization: Token {{admintoken}}
+
+
+### Create Service Booking - Customer
+
+POST http://127.0.0.1:8000/booking
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "service": 2,
+    "vehicle_details": "Maruti Suzuki Swift 2025",
+    "registration_number": "KL 11 AB 1234",
+    "booking_date": "2026-12-20"
+}
+
+
+### Customer Booking List
+
+GET http://127.0.0.1:8000/booking/list
+Authorization: Token {{token}}
+
+
+### Retrieve Own Booking
+
+GET http://127.0.0.1:8000/booking/1
+Authorization: Token {{token}}
+
+
+### Cancel Own Booking
+
+PATCH http://127.0.0.1:8000/booking/cancel/1
+Authorization: Token {{token}}
+
+
+### Check Cancelled Booking
+
+GET http://127.0.0.1:8000/booking/1
+Authorization: Token {{token}}
+
+
+### Create Sale - Admin
+
+POST http://127.0.0.1:8000/sale
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "vehicle": 2,
+    "customer": 2,
+    "sale_price": 850000
+}
+
+
+### Check Vehicle Status
+
+GET http://127.0.0.1:8000/vehicle/2
+Authorization: Token {{token}}
+
+
+### Sales Listing - Admin
+
+GET http://127.0.0.1:8000/sale/list
+Authorization: Token {{admintoken}}
+
+
+
+### Sale Details - Admin
+
+GET http://127.0.0.1:8000/sale/1
+Authorization: Token {{admintoken}}
+
+### Sale Price Update - Admin
+
+PATCH http://127.0.0.1:8000/sale/update/1
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "sale_price": 820000
+}
+
+
+### Sale Customer Update - Admin
+
+PATCH http://127.0.0.1:8000/sale/update/1
+Content-Type: application/json
+Authorization: Token {{admintoken}}
+
+{
+    "customer": 2
+}
+
+
+### Verify Updated Sale
+
+GET http://127.0.0.1:8000/sale/1
+Authorization: Token {{admintoken}}
+
+### Customer Purchase History
+
+GET http://127.0.0.1:8000/sale/history
+Authorization: Token {{token}}
